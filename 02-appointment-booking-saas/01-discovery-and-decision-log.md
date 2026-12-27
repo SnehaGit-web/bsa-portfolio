@@ -92,7 +92,7 @@ Pending, Accepted and Completed block the staff member's time. Every other statu
 
 | ID | Question | Outcome | Owner | Status | Affects |
 |---|---|---|---|---|---|
-| D-01 | How do customers verify themselves? | One-time code by email, not SMS | Product owner | Decided | BR-03, RULE-18 |
+| D-01 | How do customers verify themselves? | One-time code by email, not SMS, because it costs less | Product owner | Decided | BR-03, RULE-18 |
 | D-02 | How long may a request hold time? | Alert at 12 h; expire at the earlier of 24 h or start | Product owner | Decided | BR-07, RULE-05, RULE-06 |
 | D-03 | Does a pending request block the slot? | Yes, first come, first served | Product owner | Decided | BR-05, RULE-01 |
 | D-04 | Pricing model | Monthly CAD subscription, 14-day trial | Sponsor | Decided | BR-12 |
@@ -111,7 +111,7 @@ A story that depends on an open decision stays out of the sprint until the decis
 
 ## 6. Decision in detail: from SMS to an email code (D-01)
 
-This change arrived mid-project. The comparison below was written for this case study, using constraints recorded in the project.
+This change arrived mid-project. **The reason was cost:** SMS is charged per message, and an email code is a low-cost way to do the same check. The fuller comparison below was written for this case study.
 
 | Factor | SMS code | Email code (chosen) | Customer account |
 |---|---|---|---|

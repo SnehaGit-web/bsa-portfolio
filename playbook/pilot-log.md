@@ -35,7 +35,7 @@ I sorted the findings by main cause. Some fit more than one.
 | Waiting has no owner | A recall in review has no deadline | Question 1 |
 | Silent failure | A failed recall import alerts nobody | Question 3, and a go or no-go check |
 | Jobs can run twice | The recall import ran twice in one day | Question 2 |
-| Reasons fade | The booking log records the move from SMS to email, but not the original reason | "Write the reason on the day" |
+| Reasons fade | The booking log recorded the move from SMS to email without its reason, which was cost. It had to be added afterwards | "Write the reason on the day" |
 
 ## Next pilot
 

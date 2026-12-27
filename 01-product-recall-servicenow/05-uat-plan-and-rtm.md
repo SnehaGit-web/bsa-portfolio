@@ -97,12 +97,12 @@ Setup: one open task at Store 12. Tester signs in as the Store 31 manager.
 | | UAT-16 | A run stopped on a single-day limit on November 14. A split window is not evidenced here |
 | | UAT-04, 05, 06 | Passed in a desk test of 12 controlled cases, outside ServiceNow |
 | **No evidence on file** | UAT-03, 07, 08, 11, 18, 21, 22, 23 | To run in the UAT cycle |
-| **Confirm the build first** | UAT-13, 24 | FR-13 and FR-19 were not on the instance at last check |
+| **Blocked, not built** | UAT-13, 24 | Wait for FR-13 and FR-19 |
 | **Next release** | UAT-12, 14, 20 | Left out of this cycle |
 
 ## 6. Recommendation
 
-**Not ready for go-live.** Import, duplicate control and access have evidence. Four things come first: an outcome that fits online and returns tasks (F-06), the failure email (FR-17), the coordinator review path (UAT-21), and the scenarios with no evidence.
+**Not ready for go-live.** Import, duplicate control and access have evidence. Five things come first: the unbuilt Must items (FR-13 and FR-19), an outcome that fits online and returns tasks (F-06), the failure email (FR-17), the coordinator review path (UAT-21), and the scenarios with no evidence.
 
 ## 7. Sign-off
 

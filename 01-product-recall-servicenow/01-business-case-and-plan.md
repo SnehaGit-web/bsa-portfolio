@@ -44,8 +44,8 @@ This assumes the retailer already runs ServiceNow. If it does not, buying become
 | Daily CPSC import and backup file | Failure emails to administrators | Customer refunds |
 | Matching and coordinator review | Requests for more time | Contacting customers directly |
 | Tasks, deadlines and overdue alert | Test for a recall republished with a new model | Changing stock in the inventory system |
-| Found-item form, and a task created from it | Closure check for unlinked found-item reports | |
-| New-task and ready-to-close emails | Row-by-row checks on catalog import | |
+| Found-item form, and a task created from it (task not built) | Closure check for unlinked found-item reports | |
+| New-task and ready-to-close emails (not built) | Row-by-row checks on catalog import | |
 | Dashboard, weekly report, access control | Smartphone layout, brand check in matching | |
 
 The team cut scope to fit a 15-minute final presentation. The core process of import, match, assign, act and close did not change. Every cut went to a named next-release list, with its tests.

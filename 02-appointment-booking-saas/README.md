@@ -36,4 +36,5 @@ A request holds its slot and goes to one named staff member. The owner is alerte
 - **Built:** data model and access control, availability engine, booking and decision API, scheduled jobs, email notifications, owner web app, staff portal.
 - **In progress:** public booking page, staff invite page.
 - **Planned:** mobile app, billing, nine languages.
-- **UAT:** planned, not yet run. The first cycle covers the 8 scenarios whose modules are built.
+- **Testing:** the 8 scenarios whose modules are built worked in development checks and demos.
+- **UAT:** the formal scripts have not been run with testers. Those 8 scenarios are the first cycle.

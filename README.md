@@ -1,5 +1,7 @@
 # Business systems analyst portfolio
 
+**Sneha Ann George** · [LinkedIn](https://www.linkedin.com/in/sneha-ann-george/)
+
 Four projects and a playbook, showing how I take a business problem from the first call to requirements, integration design and test planning. Each case study says what was built, what was tested and what is still open.
 
 ## Start here
@@ -7,7 +9,7 @@ Four projects and a playbook, showing how I take a business problem from the fir
 | Project | What it shows best | Status |
 |---|---|---|
 | [Product recall response on ServiceNow](01-product-recall-servicenow/README.md) | API integration, access control, real defects | Working capstone; formal UAT not run |
-| [Appointment-booking SaaS](02-appointment-booking-saas/README.md) | Business rules, Canadian privacy law, UAT planning | Core built; UAT planned |
+| [Appointment-booking SaaS](02-appointment-booking-saas/README.md) | Business rules, Canadian privacy law, UAT planning | Core built and checked in demos; formal UAT planned |
 | [Home-services marketplace](03-home-services-marketplace/README.md) | Stories, traceability, service processes | Built and demoed; not live |
 | [AI governance hub](04-ai-governance-summary.md) | Public-sector requirements at scale | Prototype submitted; outcome pending |
 | [BSA playbook](playbook/README.md) | Reusable templates and practice improvement | Checked on my own projects |

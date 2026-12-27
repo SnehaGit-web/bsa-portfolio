@@ -1,6 +1,6 @@
 # Defect triage and sign-off
 
-**Status: ready for cycle 1.** The logs below are empty because UAT has not been run. The calibration examples in section 2 are illustrations, not defects found in the product.
+**Status: ready for cycle 1.** The logs below are empty because formal UAT has not been run. The features worked in development checks and demos, which are not recorded here as UAT passes. The calibration examples in section 2 are illustrations, not defects found in the product.
 
 ## 1. Severity
 

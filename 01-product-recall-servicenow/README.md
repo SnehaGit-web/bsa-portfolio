@@ -30,8 +30,8 @@ This was the final capstone project of a ServiceNow training program, built by a
 | Closure block and overdue alert | Built |
 | Retry of a recall that fails to save | Built; never triggered on the project instance |
 | Coordinator review of an uncertain match | Designed; not yet run end to end |
-| Automatic task from a found-item report | In release 1 design; not on the instance at last check |
-| New-task and ready-to-close emails | In release 1 design; not on the instance at last check |
+| Automatic task from a found-item report | In release 1 design; not built |
+| New-task and ready-to-close emails | In release 1 design; not built |
 | Failure emails to administrators | Moved to the next release |
 | Requests for more time | Moved to the next release |
 

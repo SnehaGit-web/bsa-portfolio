@@ -32,13 +32,13 @@ ID chain: **BO** objective → **BR** business requirement → **FR** function a
 | FR-10 | Alert the location and coordinator once when a task is overdue | BR-05 | Must | Built |
 | FR-11 | Let a manager request more time, with approval | BR-05 | Could | Next release |
 | FR-12 | Provide a form to report a recalled item found | BR-06 | Must | Built |
-| FR-13 | Create a task from a linked found-item report | BR-06 | Must | In release 1 design; not on the instance at last check |
+| FR-13 | Create a task from a linked found-item report | BR-06 | Must | In release 1 design; not built |
 | FR-14 | Refuse closure while a task or linked report is open | BR-07 | Must | Built |
 | FR-15 | Limit task access to the user's own location | BR-08 | Must | Built |
 | FR-16 | Show open, overdue and on-time tasks on a dashboard | BR-09 | Should | Partly: lists work, charts blocked for coordinators |
 | FR-17 | Email administrators when an import fails or stops | BR-01 | Must before go-live | Next release |
 | FR-18 | Re-match a recall that is republished with changes | BR-02 | Must | Built in script; alert email is next release |
-| FR-19 | Email the location when a task is created, and the coordinator when the last task closes | BR-05 | Must | In release 1 design; not on the instance at last check |
+| FR-19 | Email the location when a task is created, and the coordinator when the last task closes | BR-05 | Must | In release 1 design; not built |
 
 ## 3. Business rules
 

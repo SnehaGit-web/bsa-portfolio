@@ -1,6 +1,6 @@
 # UAT strategy
 
-**Status: planned, not yet run.** No results appear here until testers have produced them.
+**Status: planned.** The 8 cycle 1 scenarios worked in development checks and demos. The scripts below have not been run step by step with testers, so no UAT results are recorded.
 
 ## 1. Purpose
 

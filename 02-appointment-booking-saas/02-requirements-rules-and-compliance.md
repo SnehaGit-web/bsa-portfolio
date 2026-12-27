@@ -131,7 +131,7 @@ A consistency review of the requirements baseline found nine issues. Each needs 
 
 | ID | Finding | Example | Recommendation | Owner |
 |---|---|---|---|---|
-| F-01 | Short-notice requests can expire with no alert. RULE-05 waits 12 hours, but RULE-06 expires at the start time | Requested at 09:00 for 15:00 the same day. It expires at 15:00 and the owner never hears | Alert the owner at 12 hours or halfway to the start time, whichever is first | Product owner |
+| F-01 | Short-notice requests can expire with no alert. RULE-05 waits 12 hours, but RULE-06 expires at the start time | Requested at 09:00 for 15:00 the same day. It expires at 15:00 and the owner never hears. Confirmed in a check of the built product: no alert was sent | Alert the owner at 12 hours or halfway to the start time, whichever is first | Product owner |
 | F-02 | "Owners can override any staff decision" conflicts with RULE-04, which covers pending requests only | Staff declines a regular client; the owner cannot reverse it | Let the owner reopen a declined request if the slot is still free | Product owner |
 | F-03 | Correcting a no-show can create an overlap. A no-show releases time, and FR-SU-03 lets the owner change it back | Marked no-show at 10:05, slot rebooked at 10:15, then corrected to "showed up" | Allow the attendance correction without re-blocking time | Engineering lead |
 | F-04 | Past-due access is described two ways: blocked at once, or only after the grace period | Card fails on day 1 of a grace period | Accept bookings until the grace period ends, and restate RULE-17 | Sponsor |
