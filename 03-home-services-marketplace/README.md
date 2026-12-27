@@ -8,7 +8,7 @@ Homeowners had no single, trustworthy place to find local trades. Businesses cou
 
 ## My role
 
-Business systems analyst. I gathered requirements through calls, email and demos, turned marked-up screenshots into agreed change lists, and wrote the requirements, stories, process steps and test cases. For this case study I also filled the traceability gaps and reviewed the documents for conflicts.
+Business systems analyst for this case study. The project team gathered the original requirements through calls, email and demos; I did not lead that work. I organized the project's documents into one set, added the missing stories and tests, completed the traceability, and reviewed the documents for conflicts.
 
 ## Where to look
 
