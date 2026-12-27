@@ -6,7 +6,7 @@ The retailer, its locations and its people are fictional. The recall feed is the
 
 ## My role
 
-This was the final capstone project of a ServiceNow training program, built by a team of four. I owned the project and its architecture, and I was the developer for the CPSC integration and security. I also built the automated tests, the overdue notification and the found-item form. My teammates built the other parts. I edited the team's documents into this case study and added the review findings.
+This was the final capstone project of a ServiceNow training program, built by a team of four. I owned the project and its architecture, gathered the requirements, and was the developer for the CPSC integration and security. I also built the automated tests, the overdue notification and the found-item form. My teammates built the other parts. I edited the team's documents into this case study and added the review findings.
 
 ## Where to look
 

@@ -8,7 +8,7 @@ Homeowners had no single, trustworthy place to find local trades. Businesses cou
 
 ## My role
 
-Business systems analyst for this case study. The project team gathered the original requirements through calls, email and demos; I did not lead that work. I organized the project's documents into one set, added the missing stories and tests, completed the traceability, and reviewed the documents for conflicts.
+Business systems analyst. I gathered the requirements through calls, email and demos. For this case study I organized the project's documents into one set, added the missing stories and tests, completed the traceability, and reviewed the documents for conflicts.
 
 ## Where to look
 

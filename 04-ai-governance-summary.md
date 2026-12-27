@@ -2,7 +2,7 @@
 
 A prototype for a Government of Canada challenge on AI governance. It finds which AI systems a policy change affects, sends tasks to their owners, and records every human decision. This page is a summary only, because the proposal is confidential.
 
-**My role:** business analyst and developer. I worked with an AI coding assistant, and every change was reviewed and tested before it was merged.
+**My role:** business analyst and developer. I gathered the requirements from the challenge notice and policy documents, and through email, calls and demos. I worked with an AI coding assistant, and every change was reviewed and tested before it was merged.
 
 **Status:** prototype built and proposal submitted. The outcome is pending. It has run only on invented data and test accounts.
 
