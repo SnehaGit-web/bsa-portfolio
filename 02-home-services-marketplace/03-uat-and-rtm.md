@@ -14,7 +14,7 @@
 | Entry | Automated tests pass; accessibility scan is clean; F-01, F-03 and F-04 are decided |
 | Exit | Every Must case passes; no open severity 1 or 2 defect; platform owner signs |
 
-Severity levels and the triage process are the same as in the [booking case study](../02-appointment-booking-saas/04-defect-triage-and-signoff.md).
+Severity levels and the triage process are the same as in the [Appointly case study](../03-appointly/05-uat-scripts-and-logs.md#3-severity).
 
 ## 2. Test cases
 

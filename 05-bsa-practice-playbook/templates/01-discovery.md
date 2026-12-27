@@ -60,7 +60,7 @@ each gap. Say "covered" if the rule already handles it.
 [rule]
 ```
 
-**Example.** Given the rules "alert the owner after 12 hours" and "expire at 24 hours or the start time", prompt 3 should find this: a request made at 09:00 for 15:00 expires with no alert. This is a real gap from the [booking case study](../../02-appointment-booking-saas/02-requirements-rules-and-compliance.md).
+**Example.** Given the rules "alert the owner after 12 hours" and "expire at 24 hours or the start time", prompt 3 should find this: a request made at 09:00 for 15:00 expires with no alert. This is a real gap from the [Appointly case study](../../03-appointly/01-product-decisions-and-rules.md#review-findings).
 
 ## Decision log
 
