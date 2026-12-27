@@ -1,6 +1,6 @@
 # Requirements and user stories
 
-Each story traces up to a business requirement and across to its rules and UAT scenario. The project baseline had Given/When/Then criteria for 8 key stories. **The other 32 were written for this case study** and need the product owner's approval.
+Each story traces up to a business requirement and across to its rules and UAT scenario. The project baseline had Given/When/Then criteria for 8 key stories. **The other 32 were written for this case study** and need the product owner's approval. They cover the key cases only. Each story still needs its missing edge and failure cases before it passes the [ready check](../05-bsa-practice-playbook/templates/02-user-story.md#ready-check).
 
 ## Business requirements
 
@@ -51,6 +51,7 @@ As an owner, I set opening hours for each weekday.
 As an owner, I add special days that override weekly hours.
 
 - Given a Monday marked closed, when a customer opens that date, then no slots appear and the page says the business is closed.
+- Given a Monday set to 12:00 to 16:00 for one date, when a customer opens that date, then only starts that fit 12:00 to 16:00 are shown.
 
 **APP-FR-05 Services** · Must · APP-BR-01, APP-RULE-14, APP-UAT-01
 
@@ -86,6 +87,7 @@ As an invited staff member, I open my link, sign in by email and join.
 
 - Given a valid link, when I sign in, then I join only that business, as staff.
 - Given a link that was already used, when someone opens it, then it is refused.
+- Given an expired link, when someone opens it, then it is refused and the owner can send a new one.
 
 **APP-FR-10 Staff settings** · Must · APP-BR-02, APP-RULE-09, APP-UAT-05, APP-UAT-13
 
@@ -271,6 +273,7 @@ As a staff member, I use a portal on web and mobile for my requests, appointment
 As an owner, I start a 14-day trial without a card.
 
 - Given a new business, when onboarding ends, then the trial starts and the end date is shown.
+- Given the trial has ended with no subscription, when a customer opens the page, then new requests are blocked and the owner can still read existing data.
 
 **APP-FR-36 Subscribe** · Must · APP-BR-12, APP-UAT-14
 
@@ -293,12 +296,14 @@ As an owner whose payment fails, I keep read access but cannot take new bookings
 As an owner, I export or delete my business's data.
 
 - Given I ask for an export, when it is ready, then it holds my own business's data only, in a common format.
+- Given I confirm deletion, when the closure period ends, then my business's data is purged, except the minimal consent record in APP-F-09.
 
 **APP-FR-39 Customer privacy request** · Must · APP-BR-13, APP-UAT-15
 
 As a customer, I ask a business to give me or delete my personal data.
 
 - Given a verified request, when the business approves deletion, then my details are removed or made anonymous and the action is logged.
+- Given a verified request for a copy, when the business approves it, then I get only the data that business holds about me, within 30 days.
 
 **APP-FR-40 My language** · Should · APP-BR-14, APP-UAT-16
 
