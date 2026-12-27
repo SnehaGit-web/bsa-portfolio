@@ -78,7 +78,7 @@ Pending, accepted and completed bookings block time. Every other status releases
 | APP-D-16 | Is SMS on by default? | No. A platform admin turns it on per shop | Product owner | Decided | APP-FR-29, APP-RULE-18 |
 | APP-D-17 | What can staff do offline? | Proposed: read the saved schedule only | Product owner | **Open** | APP-FR-42 |
 
-APP-D-15 to 17 were written up for this case study. The first two record choices already made in the product.
+APP-D-15 to 17 were written up for this case study. The first two record choices already made for the product. SMS itself is not built yet.
 
 A story that depends on an open decision stays out of the sprint until the decision closes.
 

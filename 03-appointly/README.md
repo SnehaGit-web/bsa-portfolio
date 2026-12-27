@@ -40,7 +40,11 @@ flowchart LR
 | Data and access control | Supabase PostgreSQL with row-level security | Built |
 | Email | Resend | Built |
 | SMS | Twilio, off unless a shop turns it on | Planned |
+| Subscription billing | Stripe | Planned for release 1 |
+| Nine languages | Translation files; right to left for Arabic | Planned for release 1 |
 | Tests | pgTAP for the database, Playwright for browser flows | In use |
+
+Status comes from the project's delivery record, and has not been compared with the code for this case study.
 
 ## Documents
 

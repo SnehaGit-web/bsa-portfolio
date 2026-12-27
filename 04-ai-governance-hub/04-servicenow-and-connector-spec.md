@@ -101,6 +101,8 @@ sequenceDiagram
 
 ### Failure handling
 
+This is the specified behaviour. Only the read-back rule and duplicate control are recorded as built; the rest has not been compared with the code.
+
 | Failure | Expected behaviour |
 |---|---|
 | ServiceNow is down | The run is marked failed. A rerun creates only what is missing |
@@ -130,6 +132,8 @@ sequenceDiagram
 ## GOV-INT-06: sign-in and tokens
 
 Users sign in through the department's OIDC provider, such as Microsoft Entra ID. API tokens are JWTs signed with **ES256**, so services verify them with a public key and never hold the signing key.
+
+These are the specified checks. They have not been compared with the code.
 
 | Check on every request | If it fails |
 |---|---|
