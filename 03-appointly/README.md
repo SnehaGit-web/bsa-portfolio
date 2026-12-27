@@ -35,7 +35,7 @@ flowchart LR
 | Web: owner app, staff portal | Next.js 16, TypeScript 6, hosted on Vercel | Built |
 | Web: public booking page | Next.js 16 | In progress |
 | Booking widget | Embedded in the shop's own website | No approved requirement yet; see APP-F-10 |
-| Mobile app | Expo SDK 58 | Planned for release 1 |
+| Mobile app | Expo SDK 58 | In progress |
 | Input checks | Zod 4, shared by web, mobile and server | In use |
 | Data and access control | Supabase PostgreSQL with row-level security | Built |
 | Email | Resend | Built |
@@ -44,7 +44,7 @@ flowchart LR
 | Nine languages | Translation files; right to left for Arabic | Planned for release 1 |
 | Tests | pgTAP for the database, Playwright for browser flows | In use |
 
-Status comes from the project's delivery record, and has not been compared with the code for this case study.
+Status comes from the project's delivery record and my own updates, and has not been compared with the code for this case study.
 
 ## Documents
 
@@ -72,7 +72,7 @@ Status comes from the project's delivery record, and has not been compared with 
 | APP-BR-08 | APP-FR-24, 25, 26 | APP-RULE-11, 12, 13 | APP-NFR-01 | APP-UAT-10, 19 | Built |
 | APP-BR-09 | APP-FR-27, 28, 29 | APP-RULE-11, 18 | APP-NFR-07 | APP-UAT-07, 09, 11 | Email built; push and SMS planned |
 | APP-BR-10 | APP-FR-18, 31, 32, 33 | APP-RULE-01, 12, 14, 15 | APP-NFR-12, 16 | APP-UAT-12 | Built |
-| APP-BR-11 | APP-FR-12, 34 | APP-RULE-15 | APP-NFR-17 | APP-UAT-13 | Web built; mobile planned |
+| APP-BR-11 | APP-FR-12, 34 | APP-RULE-15 | APP-NFR-17 | APP-UAT-13 | Web built; mobile in progress |
 | APP-BR-12 | APP-FR-35, 36, 37 | APP-RULE-17 | APP-NFR-11 | APP-UAT-14 | Planned |
 | APP-BR-13 | APP-FR-30, 38, 39 | APP-RULE-18 | APP-NFR-02, 04, 06, 07, 08, 09, 15 | APP-UAT-11, 15 | To confirm |
 | APP-BR-14 | APP-FR-40 | None | APP-NFR-18, 16 | APP-UAT-16 | Planned |
