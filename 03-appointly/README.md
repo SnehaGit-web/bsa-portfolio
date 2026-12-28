@@ -4,7 +4,7 @@ A booking product for barbers, salons, vet clinics and workshops. Each business 
 
 **My role:** business systems analyst. I gathered requirements through calls, email and product demos with client businesses, then wrote the requirements, business rules, traceability, decision log and UAT plan.
 
-**Status:** in development, with no live customers yet. The 8 built scenarios worked in development checks and demos. **Formal UAT has not been run.**
+**Status:** built and tested in CI, before launch. Stripe, Twilio and email have been tested with mocks or a local mailbox, not live accounts. There are no live customers, and **formal UAT has not been run.**
 
 ## The problem
 
@@ -33,18 +33,20 @@ flowchart LR
 | Part | Technology | Status |
 |---|---|---|
 | Web: owner app, staff portal | Next.js 16, TypeScript 6, hosted on Vercel | Built |
-| Web: public booking page | Next.js 16 | In progress |
-| Booking widget | Embedded in the shop's own website | No approved requirement yet; see APP-F-10 |
-| Mobile app | Expo SDK 58 | In progress |
-| Input checks | Zod 4, shared by web, mobile and server | In use |
+| Web: public booking page | Next.js 16 | Built |
+| Booking widget | Pop-up button or embed on the shop's own website | Built; story awaits approval (APP-F-10) |
+| Mobile app | Expo SDK 58, 33 screens | Built; not yet run on a phone or TestFlight |
+| Offline schedule | Saved on the phone for 24 hours, read only | Built; story awaits approval (APP-F-10) |
+| Input checks | Zod 4: 9 schema files, about 128 schemas | In use on every API request and response |
 | Data and access control | Supabase PostgreSQL with row-level security | Built |
-| Email | Resend | Built |
-| SMS | Twilio, off unless a shop turns it on | Planned |
-| Subscription billing | Stripe | Planned for release 1 |
-| Nine languages | Translation files; right to left for Arabic | Planned for release 1 |
-| Tests | pgTAP for the database, Playwright for browser flows | In use |
+| Email to customers | Resend | Built; tested with a mock and local mailbox |
+| Alerts to staff and owners | In-app and Expo Push | Built; push not yet proven on a phone |
+| SMS | Twilio, off unless a platform admin turns it on for the shop | Built; tested with a mock |
+| Subscription billing | Stripe | Built; tested with a mock |
+| Nine languages | English, French, Spanish, Portuguese, Polish, Arabic, Hindi, Tamil, Chinese | Built; machine-drafted, needs native review |
+| Tests | pgTAP for the database, Playwright for browser flows | In use in CI |
 
-Status comes from the project's delivery record and my own updates, and has not been compared with the code for this case study.
+I checked these labels against the code on `main` in December 2026. The [automated evidence](03-uat-plan-and-test-strategy.md#automated-evidence) names the tests.
 
 ## Documents
 
@@ -63,17 +65,20 @@ Status comes from the project's delivery record and my own updates, and has not 
 | Requirement | Stories | Rules | Quality | UAT | Build |
 |---|---|---|---|---|---|
 | APP-BR-01 | APP-FR-01, 02, 03, 04, 05, 06, 07 | APP-RULE-07, 08, 10, 14, 16 | APP-NFR-05, 17 | APP-UAT-01, 05, 17 | Built |
-| APP-BR-02 | APP-FR-08, 09, 10, 11 | APP-RULE-09 | APP-NFR-01, 05 | APP-UAT-02, 05, 13, 20 | Invite page in progress |
-| APP-BR-03 | APP-FR-13, 15, 17 | APP-RULE-16 | APP-NFR-03, 12 | APP-UAT-04, 17 | Public page in progress |
-| APP-BR-04 | APP-FR-14 | APP-RULE-01, 07, 09 | APP-NFR-13 | APP-UAT-05 | Engine built; public page in progress |
+| APP-BR-02 | APP-FR-08, 09, 10, 11 | APP-RULE-09 | APP-NFR-01, 05 | APP-UAT-02, 05, 13, 20 | Built |
+| APP-BR-03 | APP-FR-13, 15, 17 | APP-RULE-16 | APP-NFR-03, 12 | APP-UAT-04, 17 | Built |
+| APP-BR-04 | APP-FR-14 | APP-RULE-01, 07, 09 | APP-NFR-13 | APP-UAT-05 | Built |
 | APP-BR-05 | APP-FR-16 | APP-RULE-02 | APP-NFR-10 | APP-UAT-06 | Built in the database |
 | APP-BR-06 | APP-FR-19, 20, 23 | APP-RULE-02, 03, 04, 15 | APP-NFR-01 | APP-UAT-03, 07, 08, 18 | Built |
 | APP-BR-07 | APP-FR-21, 22 | APP-RULE-05, 06 | APP-NFR-14, 19 | APP-UAT-09 | Built |
 | APP-BR-08 | APP-FR-24, 25, 26 | APP-RULE-11, 12, 13 | APP-NFR-01 | APP-UAT-10, 19 | Built |
-| APP-BR-09 | APP-FR-27, 28, 29 | APP-RULE-11, 18 | APP-NFR-07 | APP-UAT-07, 09, 11 | Email built; push and SMS planned |
+| APP-BR-09 | APP-FR-27, 28, 29 | APP-RULE-11, 18 | APP-NFR-07 | APP-UAT-07, 09, 11 | Built; two differences, [listed here](03-uat-plan-and-test-strategy.md#where-the-code-and-the-stories-differ) |
 | APP-BR-10 | APP-FR-18, 31, 32, 33 | APP-RULE-01, 12, 14, 15 | APP-NFR-12, 16 | APP-UAT-12 | Built |
-| APP-BR-11 | APP-FR-12, 34 | APP-RULE-15 | APP-NFR-17 | APP-UAT-13 | Web built; mobile in progress |
-| APP-BR-12 | APP-FR-35, 36, 37 | APP-RULE-17 | APP-NFR-11 | APP-UAT-14 | Planned |
+| APP-BR-11 | APP-FR-12, 34 | APP-RULE-15 | APP-NFR-17 | APP-UAT-13 | Built; phone run pending |
+| APP-BR-12 | APP-FR-35, 36, 37 | APP-RULE-17 | APP-NFR-11 | APP-UAT-14 | Built; tested with a mock |
 | APP-BR-13 | APP-FR-30, 38, 39 | APP-RULE-18 | APP-NFR-02, 04, 06, 07, 08, 09, 15 | APP-UAT-11, 15 | To confirm |
-| APP-BR-14 | APP-FR-40 | None | APP-NFR-18, 16 | APP-UAT-16 | Planned |
+| APP-BR-14 | APP-FR-40 | None | APP-NFR-18, 16 | APP-UAT-16 | Built; native review pending |
+
+"Built" means built and tested in CI. It does not mean accepted in UAT.
+
 APP-UAT-17 to 22 are proposed and not yet approved. The proposed stories APP-FR-41 and 42 are not in this index.

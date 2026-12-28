@@ -10,7 +10,7 @@ Four projects and a playbook, showing how I take a business problem from the fir
 |---|---|---|
 | [01 RecallSync Pro](01-product-recall-servicenow/README.md): product recalls on ServiceNow | API integration, access control, real defects | Working capstone, team of four; formal UAT not run |
 | [02 Home-services marketplace](02-home-services-marketplace/README.md): find and compare local trades | Stories, traceability, service processes | Built and demoed; not live |
-| [03 Appointly](03-appointly/README.md): booking for small Canadian businesses | Business rules, Canadian privacy law, UAT planning | Core built and checked in demos; formal UAT planned |
+| [03 Appointly](03-appointly/README.md): booking for small Canadian businesses | Business rules, Canadian privacy law, UAT planning | Built and tested in CI, before launch; formal UAT not run |
 | [04 Canadian AI Governance Hub](04-ai-governance-hub/README.md): a Shared Services Canada challenge | Public-sector requirements, OSCAL, AI accuracy | Prototype and proposal submitted; outcome pending |
 | [05 BSA practice playbook](05-bsa-practice-playbook/README.md) | Reusable workflow, templates and AI guardrails | Checked on my own projects |
 

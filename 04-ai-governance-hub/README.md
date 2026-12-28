@@ -45,7 +45,7 @@ flowchart LR
 
 ## Position against ServiceNow AI Control Tower
 
-The hub complements ServiceNow. It reads the inventory and creates tasks in standard ITSM and CMDB tables, so **the hub itself needs no AI governance add-on**.
+The hub complements ServiceNow. It reads the inventory from standard CMDB tables and writes tasks to one custom table, `u_govhub_task`. **The hub itself needs no AI governance add-on.** A department should still confirm that its agreement covers the custom table.
 
 | Need | AI Control Tower, from public material | This hub |
 |---|---|---|

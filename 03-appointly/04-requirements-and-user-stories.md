@@ -314,7 +314,7 @@ As any user, I use the product in my language, including right to left on the we
 
 ### Proposed
 
-The platform includes an embeddable widget and offline mobile caching, but the baseline had no story for either (APP-F-10). These drafts need the product owner's approval.
+The embeddable widget and offline schedule are built, but the baseline had no story for either (APP-F-10). These drafts need the product owner's approval.
 
 **APP-FR-41 Booking widget** · Proposed · APP-BR-03, APP-RULE-01, APP-UAT-21
 
@@ -327,7 +327,7 @@ As an owner, I add my booking page to my own website.
 
 As a staff member, I see my schedule when my phone has no signal.
 
-- Given I opened today's schedule earlier, when I lose signal, then I can still read it and see when it was last updated.
+- Given I opened my schedule in the last 24 hours, when I lose signal, then I can still read it and see when it was last updated.
 - Given I am offline, when I try to accept a request, then I am told to reconnect and nothing is shown as accepted.
 - Given I sign out, when someone opens the app, then no saved customer data remains.
 

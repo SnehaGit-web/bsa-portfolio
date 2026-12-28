@@ -102,7 +102,7 @@ These are proposals for the privacy lead, not legal minimums.
 
 ## Languages
 
-The plan is nine languages, including French and Arabic (APP-FR-40, APP-NFR-18). **Not built yet.**
+The product has nine languages: English, French, Spanish, Portuguese, Polish, Arabic, Hindi, Tamil and Chinese (APP-FR-40, APP-NFR-18). **The other eight are machine-drafted and need native review before launch**, consent and privacy text first.
 
 | Item | Requirement |
 |---|---|

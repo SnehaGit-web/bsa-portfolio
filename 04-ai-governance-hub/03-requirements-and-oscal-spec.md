@@ -60,7 +60,7 @@ Every business requirement has a function, and every function has a check. "Auto
 | GOV-FR-23 | Let government administrators control retention, deletion, residency and vendor access | GOV-BR-06, GOV-BR-07 | GOV-NFR-05 | Auto |
 | GOV-FR-24 | Run the same build in each hosting option | GOV-BR-19 | GOV-NFR-01, GOV-NFR-06 | Deployment test |
 | GOV-FR-25 | Provide screens, reports and tasks in both languages | GOV-BR-20 | GOV-RULE-17, GOV-NFR-04 | GOV-UAT-10, GOV-UAT-11, GOV-UAT-12 |
-| GOV-FR-26 | Keep each department's data, queue and profile separate | GOV-BR-21 | GOV-RULE-18, GOV-NFR-03 | Auto |
+| GOV-FR-26 | Keep each department's data, queue and profile separate | GOV-BR-21 | GOV-RULE-18, GOV-NFR-03 | Auto: `test_tenant_isolation.py` |
 | GOV-FR-27 | Notify owners by email when a department has no ServiceNow | GOV-BR-22 | GOV-RULE-11 | Auto |
 
 ## Business rules
@@ -81,7 +81,7 @@ Every business requirement has a function, and every function has a check. "Auto
 | GOV-RULE-12 | Every ServiceNow write is read back. A dropped field fails the run and is named |
 | GOV-RULE-13 | Repeating a sync with no change creates no new task |
 | GOV-RULE-14 | If forecast hours exceed capacity, the rollout is staged and the delay is logged. Overdue findings go to the governance lead |
-| GOV-RULE-15 | A fix is a `task`, never an incident, because it is planned work |
+| GOV-RULE-15 | A fix is a task, never an incident, because it is planned work |
 | GOV-RULE-16 | Batch approval covers only high-confidence, low-impact "met" findings, with one log record each |
 | GOV-RULE-17 | English and French versions of a check share one ID. French accuracy is reported separately |
 | GOV-RULE-18 | A department tailors rules in its own profile and never edits the master |
@@ -106,11 +106,13 @@ ALTER TABLE finding ENABLE ROW LEVEL SECURITY;
 ALTER TABLE finding FORCE ROW LEVEL SECURITY;
 
 CREATE POLICY department_isolation ON finding
-  USING      (tenant_id = current_setting('app.tenant_id')::uuid)
-  WITH CHECK (tenant_id = current_setting('app.tenant_id')::uuid);
+  USING      (tenant_id = nullif(current_setting('app.tenant_id', true), '')::uuid)
+  WITH CHECK (tenant_id = nullif(current_setting('app.tenant_id', true), '')::uuid);
 ```
 
-`USING` limits what a department reads. `WITH CHECK` limits what it writes. If no department is set, the query fails instead of returning every row.
+`USING` limits what a department reads. `WITH CHECK` limits what it writes. If no department is set, the query returns no rows.
+
+The product behaves the same way. Row-level security is on for every tenant table, services connect with a role that cannot bypass it, and a request for another department's record returns 404. The [code check](04-servicenow-and-connector-spec.md#code-check) lists the tests.
 
 ## The five frameworks
 

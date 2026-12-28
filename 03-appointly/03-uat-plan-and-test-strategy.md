@@ -1,6 +1,6 @@
 # UAT plan and test strategy
 
-**Status: planned.** The 8 cycle 1 scenarios worked in development checks and demos. The [scripts](05-uat-scripts-and-logs.md) have not been run step by step with testers, so no UAT results are recorded.
+**Status: planned.** Automated tests pass in CI. The 8 cycle 1 scenarios worked in development checks and demos. The [scripts](05-uat-scripts-and-logs.md) have not been run step by step with testers, so no UAT results are recorded.
 
 ## Who checks what
 
@@ -44,13 +44,46 @@ All 40 stories have [Given/When/Then criteria](04-requirements-and-user-stories.
 
 ### Cycles
 
-Testing follows what is built, so testers never test unfinished pages.
+The features are built, so cycles now follow risk and what each one still needs.
 
 | Cycle | Scenarios | Starts when |
 |---|---|---|
 | 1. Owner and staff core | APP-UAT-01, 03, 07, 08, 09, 10, 12, 13 | Entry criteria pass |
-| 2. Customer booking and invites | APP-UAT-02, 04, 05, 06 | The booking and invite pages are finished |
-| 3. Launch readiness | APP-UAT-11, 14, 15, 16, and approved proposals | SMS, billing, privacy tools, mobile and languages are finished |
+| 2. Customer booking and invites | APP-UAT-02, 04, 05, 06 | Cycle 1 is signed off |
+| 3. Launch readiness | APP-UAT-11, 14, 15, 16, and approved proposals | Test accounts are ready for Stripe and Twilio, the app runs on a phone, and native speakers have reviewed the languages |
+
+## Automated evidence
+
+I checked the code on `main` in December 2026. The repository is private, so test names are given for reference. **None of this counts as UAT.**
+
+| Area | What runs in CI | Example tests |
+|---|---|---|
+| Input checks (Zod) | About 128 schemas in 9 files check every API request and response, and 34 web and mobile forms | `endpoints-drift.test.ts`, `with-api-limits.test.ts` |
+| Data access (pgTAP) | 28 files, 388 checks, for owner, staff, public and cross-business access | `001-rls-coverage.test.sql`, `250-beta.test.sql`, `260-booking-cap.test.sql` |
+| Browser flows (Playwright) | 28 files at desktop and 400 px width; 129 pass, 3 skipped | `phase2-booking-loop.spec.ts`, `phase3-journey.spec.ts` |
+| Email (Resend) | Codes, requests, decisions, shop cancellations, reschedules, expiry, reminders and review requests; retries when the provider limits the rate | `email.test.ts`, `notifications.int.test.ts` |
+| Billing (Stripe) | Checkout, billing page, webhooks, monthly seat counts, 14-day trial, read-only mode when unpaid | `billing.int.test.ts`, `billing.test.ts` |
+| SMS (Twilio) | Sent only if the shop has SMS on, the customer consented and the number is valid | `notifications.int.test.ts`, `phase5-platform.spec.ts` |
+| Languages | Nine languages; right to left for Arabic; the build fails on a missing text | `i18n-copy.test.ts`, `phase3-i18n.spec.ts` |
+| Mobile | 129 unit tests in 7 files, for logic only | `query-client.test.ts` |
+| Widget | Pop-up button and embed; can open booking pages only | `widget.test.ts`, `phase3-widget.spec.ts` |
+
+**Not proven yet**
+
+- Stripe, Twilio and Resend with live accounts.
+- The mobile app and push alerts on a real phone. The Maestro scripts are written but have not been run.
+- Text in the eight languages other than English, which needs native-speaker review.
+- The 3 skipped browser tests. Record why each one is skipped before sign-off.
+
+### Where the code and the stories differ
+
+| Topic | The story says | The code does | Needed |
+|---|---|---|---|
+| Customer cancels (APP-FR-17) | Staff and owner are told when a customer cancels | Only staff are told | Product owner decides which is right |
+| Push fails (APP-FR-28) | Staff are emailed if a push token no longer works | Staff get in-app and push alerts, not email | Accept the in-app alert, or add email |
+| Widget sites (APP-FR-41, proposed) | Booking is refused on a site the owner has not approved | The widget is limited to booking pages. The check did not find a limit on which sites can use it | Confirm before approval |
+| Review requests | No story | Customers are sent review requests | Write a story, including consent |
+| Seat pricing (APP-D-08, open) | Seat pricing is not decided | Seats are already counted each month | Close the decision |
 
 ## Database access tests with pgTAP
 

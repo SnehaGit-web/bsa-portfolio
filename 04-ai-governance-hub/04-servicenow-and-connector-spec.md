@@ -1,13 +1,13 @@
 # ServiceNow and connector specification
 
-**Verified:** task creation was run on a live ServiceNow developer instance. No department's production instance has been connected.
+**Verified:** task creation was run on a live ServiceNow developer instance. In December 2026 I also read the code on `main` against this page; the [evidence](#code-check) names each test. No department's production instance has been connected.
 
 ## Integrations
 
 | ID | Integration | Direction | Carries | Function |
 |---|---|---|---|---|
 | GOV-INT-01 | ServiceNow CMDB | In | AI-system inventory | GOV-FR-10 |
-| GOV-INT-02 | ServiceNow `task` | Out, then read back | Reassessment and remediation tasks | GOV-FR-11 |
+| GOV-INT-02 | ServiceNow `u_govhub_task` | Out, then read back | Reassessment and remediation tasks | GOV-FR-11 |
 | GOV-INT-03 | MLflow | In | Model versions, performance and fairness metrics, output samples | GOV-FR-12, GOV-FR-17 |
 | GOV-INT-04 | Open API, documented in OpenAPI | Both | Systems, evidence, findings, OSCAL files | GOV-FR-13 |
 | GOV-INT-05 | Webhooks | Out | Alerts | GOV-FR-13 |
@@ -78,9 +78,13 @@ sequenceDiagram
     end
 ```
 
-| Hub data | `task` field | Rule |
+Tasks are written to the hub's own table, `u_govhub_task`.
+
+| Hub data | Task field | Rule |
 |---|---|---|
-| Hub ID for system and rule change, or for a remediation | `correlation_id` | One task per key; proposed field, confirm on the instance |
+| Impact task key: `IMP-<first 8 characters of report ID>-<system ID>` | `correlation_id` | Checked before a task is created |
+| Data-gap task key: `GAP-<system ID>` | `correlation_id` | Checked before a task is created |
+| Source name: `GovHub` | `correlation_display` | Shows which system made the task |
 | Title in English and French | `short_description` | Both languages |
 | Evidence needed, clause, link to the finding | `description` | Both languages; no evidence content |
 | Owning group | `assignment_group` | From the inventory; a gap creates a data-gap task |
@@ -88,27 +92,25 @@ sequenceDiagram
 | Due date | `due_date` | From the confirmed plan |
 | Decision-log checkpoint | `work_notes` | Lets an auditor check the log from outside the hub |
 
-**Why `task` and not `incident`:** a fix is planned work, not an outage. Incidents would distort service-desk reporting and response targets.
+**Why a task and not an incident:** a fix is planned work, not an outage. Incidents would distort service-desk reporting and response targets.
 
 **Why read back:** ServiceNow can accept a request but ignore a field that the account cannot write or that does not exist. A success code alone does not prove the data was saved.
 
 ### Setup on the instance
 
-- Custom fields and access rules ship as an **update set** (XML). The department previews it in a non-production instance before committing it.
+- The task table, its fields and access rules ship as an **update set** (XML). The department previews it in a non-production instance before committing it.
 - The hub uses its own service account with only the access it needs: read on the inventory tables, and create, read and update on tasks.
 - A setup check writes one test task, reads each field back, and reports any that did not save.
-- Standard tables need no AI governance add-on. The department still confirms that its agreement covers integration use and any custom fields.
+- No AI governance add-on is needed. The department still confirms that its ServiceNow agreement covers integration use and one custom table.
 
 ### Failure handling
 
-This is the specified behaviour. Only the read-back rule and duplicate control are recorded as built; the rest has not been compared with the code.
-
-| Failure | Expected behaviour |
+| Failure | Behaviour |
 |---|---|
-| ServiceNow is down | The run is marked failed. A rerun creates only what is missing |
-| Sign-in is refused | Stop and alert the administrator. Do not retry in a loop |
+| ServiceNow is down or times out | Each call waits up to 30 seconds. After 3 retries with growing waits, the connector fails loudly with `502` or `503`. It is safe to rerun, because `correlation_id` prevents duplicates |
+| Sign-in or access is refused (`401` or `403`) | The connector stops at once without retrying. It returns `502` with a plain-English hint on how to fix it |
 | A field is dropped | Fail the run and name the field (GOV-RULE-12) |
-| Someone closes the task in ServiceNow | The finding stays open until a reviewer decides (GOV-RULE-01) |
+| Someone closes the task in ServiceNow | The finding stays open (GOV-RULE-01). For later changes made in ServiceNow, the hub reads only the work notes, never the task state. **No automated test covers this yet** |
 
 ## GOV-INT-03: MLflow
 
@@ -133,16 +135,36 @@ This is the specified behaviour. Only the read-back rule and duplicate control a
 
 Users sign in through the department's OIDC provider, such as Microsoft Entra ID. API tokens are JWTs signed with **ES256**, so services verify them with a public key and never hold the signing key.
 
-These are the specified checks. They have not been compared with the code.
-
 | Check on every request | If it fails |
 |---|---|
-| Algorithm is ES256; `none` and others are refused | 401 |
-| Signature matches a trusted key | 401 |
-| Issuer and audience are the expected ones | 401 |
-| Token has not expired | 401 |
+| Algorithm is ES256, checked before and during decoding. Others, such as HS256, are refused | 401 |
+| Signature matches a key in the local trust file, and the key ID belongs to that issuer | 401 |
+| Issuer is trusted and the audience is this service | 401 |
+| `exp`, `iat` and `nbf` are present and valid, with 30 seconds allowed for clock differences | 401 |
+| Token life is 5 minutes at most | 401 |
 | Role allows the action | 403 |
-| Department matches the record | No data returned, enforced again by the database (GOV-NFR-03) |
+| Department matches the record | 404, so the caller cannot tell that the record exists. The database enforces it too (GOV-NFR-03) |
+
+A refusal returns a short code, such as `algorithm`, and never repeats the token. **A token with no `exp` is refused by design, but no automated test covers that case yet.**
+
+## Code check
+
+I compared this page with the code on `main` in December 2026. The repository is private, so the test names are given for reference.
+
+| Behaviour | Result | Test evidence |
+|---|---|---|
+| ES256 only; known roles only | Matches | `shared/tests/test_auth_tokens.py`: `test_only_es256_and_known_roles` |
+| Audience, issuer and key ID | Matches | Same file: `test_wrong_audience_is_refused`, `test_issuer_kinds`, `test_a_key_id_cannot_be_borrowed_by_another_issuer` |
+| Expiry and clock difference | Matches | Same file: `test_expiry_with_clock_skew` |
+| 401 and 403 answers | Matches | Same file: `test_request_check` |
+| Department isolation | Matches | `services/review-desk/tests/test_tenant_isolation.py`; `test_tenant_data.py` in the rulebook, assessment engine and control centre |
+| Repeat sync creates no duplicate | Matches | `test_task_sync.py::test_sync_creates_then_is_idempotent` |
+| Outage: retry, then fail | Page corrected | `test_servicenow.py::test_retries_then_succeeds_and_gives_up`, `::test_unknown_table_and_hibernation` |
+| Sign-in refused: stop at once | Page corrected | `test_servicenow.py::test_authentication_and_acls`, `test_servicenow_check.py` |
+| Token with no `exp` | In the code | **No dedicated test yet** |
+| Task closed in ServiceNow | In the code notes | **No dedicated test yet** |
+
+**Not part of this check:** updating a changed task, the write read-back, the MLflow connector and webhooks. Those sections come from the project documents.
 
 ## Acceptance criteria
 
@@ -162,7 +184,8 @@ These are the specified checks. They have not been compared with the code.
 
 | Question | Who |
 |---|---|
-| How long are tokens valid, and how are signing keys rotated? | Technical lead |
+| How are signing keys rotated? | Technical lead |
+| Do remediation tasks have their own key, like impact and data-gap tasks? | Technical lead |
 | How does a webhook receiver confirm that a message came from the hub? | Technical lead |
 | How often does the inventory sync, and who is told when it fails? | Governance lead |
 | Is `correlation_id` free, or already used by another integration? | ServiceNow administrator |

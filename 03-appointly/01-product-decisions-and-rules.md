@@ -78,7 +78,7 @@ Pending, accepted and completed bookings block time. Every other status releases
 | APP-D-16 | Is SMS on by default? | No. A platform admin turns it on per shop | Product owner | Decided | APP-FR-29, APP-RULE-18 |
 | APP-D-17 | What can staff do offline? | Proposed: read the saved schedule only | Product owner | **Open** | APP-FR-42 |
 
-APP-D-15 to 17 were written up for this case study. The first two record choices already made for the product. SMS itself is not built yet.
+APP-D-15 to 17 were written up for this case study. The first two record choices already made for the product. For APP-D-17, the code already works as proposed, but the product owner has not approved it.
 
 A story that depends on an open decision stays out of the sprint until the decision closes.
 
@@ -109,7 +109,7 @@ A story that depends on an open decision stays out of the sprint until the decis
 
 **Context:** staff may lose signal at work. A saved copy can be out of date.
 
-**Proposal:** show the last saved schedule with its time, and refuse every change until the phone reconnects. A queued "accept" could confirm a slot that has already expired. Saved customer data is removed at sign-out.
+**Proposal:** show the last saved schedule with its time, and refuse every change until the phone reconnects. The code keeps the copy for 24 hours. A queued "accept" could confirm a slot that has already expired. Saved customer data is removed at sign-out.
 
 ## Business rules
 
@@ -132,7 +132,7 @@ A story that depends on an open decision stays out of the sprint until the decis
 | APP-RULE-15 | Staff see only their own requests and bookings; owners see all | Access policy |
 | APP-RULE-16 | A cancellation inside the notice window is marked late; the fee is shown, not charged | Policy settings |
 | APP-RULE-17 | A business without an active subscription cannot take new bookings; its data stays readable | Subscription state |
-| APP-RULE-18 | SMS is sent only if it is on for the business and the recipient consented | Notification service |
+| APP-RULE-18 | SMS is sent only if it is on for the business, the recipient consented and the number is valid | Notification service |
 
 ### How the slot rules combine
 
@@ -198,5 +198,5 @@ Each finding needs a decision before the affected story is tested.
 | APP-F-07 | Nothing covers unsubscribe timing, breach records or the incident register | See APP-CMP-03, 09 and 10 | Add three quality requirements | Privacy lead |
 | APP-F-08 | Four behaviours have no UAT scenario | Late cancellation, rescheduling, attendance correction, staff deactivation | Add APP-UAT-17 to 20 | QA lead |
 | APP-F-09 | Purging a closed business in 30 days would also delete consent evidence that should last 3 years | Complaint arrives 6 months after closure | Keep a minimal consent record outside the purge | Privacy lead |
-| APP-F-10 | The widget and offline schedule are in the platform plan, but have no story, rule or test | Staff accept a request offline that has already expired | Approve APP-FR-41 and 42, and APP-UAT-21 and 22, or remove both from release 1 | Product owner |
+| APP-F-10 | The widget and offline schedule are built and have automated tests, but the baseline has no approved story or UAT scenario for them | The team cannot say what "accepted" means for either one | Approve APP-FR-41 and 42, and APP-UAT-21 and 22, or remove both from release 1 | Product owner |
 | APP-F-11 | Nothing says what happens to future bookings when a staff member is deactivated | Staff 2 leaves with five bookings next week | Block deactivation until each future booking is moved or cancelled | Product owner |

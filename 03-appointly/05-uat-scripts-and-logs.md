@@ -17,7 +17,7 @@ All invented.
 
 ## 2. Cycle 1 scripts
 
-Test leads create pending requests through the API or test data, because the public page is not finished.
+Test leads create pending requests through the API or test data, so cycle 1 does not depend on the public page.
 
 ### APP-UAT-01 Sign up and onboard
 
